@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulMate - Find Your Perfect Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">💕 SoulMate</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#matches">Matches</a></li>
+                <li><a href="#messages">Messages <span class="notification-count">3</span></a></li>
+                <li><a href="#premium">Premium <span class="premium-badge">NEW</span></a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+            <div class="user-status" id="userStatus">
+                <div class="notification-icon" onclick="toggleNotifications()">
+                    🔔 <span class="notification-count">5</span>
+                </div>
+                <span id="userName">Welcome!</span>
+                <button class="btn btn-secondary" onclick="logout()" style="padding: 0.3rem 1rem; font-size: 0.9rem;">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Find Your Soulmate</h1>
+                <p>Advanced AI matching • Real-time chat • Verified profiles</p>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="number" placeholder="Min Age" id="minAge" min="18" max="80">
+                        <input type="number" placeholder="Max Age" id="maxAge" min="18" max="80">
+                        <select id="location">
+                            <option value="">Select Location</option>
+                            <option value="new-york">New York</option>
+                            <option value="california">California</option>
+                            <option value="texas">Texas</option>
+                            <option value="florida">Florida</option>
+                        </select>
+                        <button onclick="searchProfiles()" class="btn btn-primary">
+                            🔍 Find Matches
+                        </button>
+                    </div>
+                    <div class="advanced-search" id="advancedSearch">
+                        <div class="form-group">
+                            <label>Interests</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="travel"> Travel
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="fitness"> Fitness
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="music"> Music
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="cooking"> Cooking
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Education Level</label>
+                            <select>
+                                <option value="">Any Education</option>
+                                <option value="high-school">High School</option>
+                                <option value="bachelor">Bachelor's</option>
+                                <option value="master">Master's</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="toggleAdvancedSearch()" class="btn btn-secondary" style="margin-top: 1rem;">
+                        ⚙️ Advanced Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose SoulMate?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3>AI-Powered Matching</h3>
+                        <p>Our advanced algorithm analyzes compatibility factors including personality, values, and lifestyle.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Verified Profiles</h3>
+                        <p>All profiles go through identity verification with advanced safety features.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Real-Time Chat</h3>
+                        <p>Instant messaging with read receipts and multimedia sharing capabilities.</p>
+                    </div>
+                    <div class="feature-card premium">
+                        <div class="feature-icon">⭐</div>
+                        <h3>Premium Features</h3>
+                        <p>See who liked you, unlimited likes, advanced filters, and priority support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="matches" class="profiles">
+            <div class="container">
+                <h2>Your Perfect Matches</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" onclick="filterProfiles('all', this)">All Matches</button>
+                    <button class="filter-btn" onclick="filterProfiles('online', this)">Online Now</button>
+                    <button class="filter-btn" onclick="filterProfiles('new', this)">New Members</button>
+                    <button class="filter-btn" onclick="filterProfiles('premium', this)">Premium</button>
+                </div>
+                <div class="profiles-grid" id="profilesGrid">
+                    <!-- Profiles will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="premium" class="premium-section">
+            <div class="container">
+                <h2>🌟 Upgrade to Premium</h2>
+                <p>Unlock advanced features and find your soulmate faster</p>
+                
+                <div class="premium-features">
+                    <div class="premium-feature">
+                        <h4>👁️ See Who Liked You</h4>
+                        <p>Know who's interested before you swipe</p>
+                    </div>
+                    <div class="premium-feature">
+                        <h4>🔄 Unlimited Likes</h4>
+                        <p>Never run out of daily likes again</p>
+                    </div>
+                    <div class="premium-feature">
+                        <h4>🎯 Advanced Filters</h4>
+                        <p>Filter by education, lifestyle, and more</p>
+                    </div>
+                    <div class="premium-feature">
+                        <h4>⚡ Priority Support</h4>
+                        <p>Get help when you need it most</p>
+                    </div>
+                </div>
+
+                <div class="pricing-plans">
+                    <div class="pricing-card">
+                        <h3>Basic Premium</h3>
+                        <div style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">$9.99/month</div>
+                        <ul style="text-align: left; margin-bottom: 2rem;">
+                            <li>✓ See who liked you</li>
+                            <li>✓ Unlimited likes</li>
+                            <li>✓ 5 super likes per day</li>
+                            <li>✓ Read receipts</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('basic')">Choose Basic</button>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Premium Plus</h3>
+                        <div style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">$19.99/month</div>
+                        <ul style="text-align: left; margin-bottom: 2rem;">
+                            <li>✓ All Basic features</li>
+                            <li>✓ Advanced filters</li>
+                            <li>✓ Priority profile visibility</li>
+                            <li>✓ Unlimited rewinds</li>
+                            <li>✓ Premium support</li>
+                        </ul>
+                        <button class="btn btn-premium" onclick="selectPlan('premium')">Choose Premium</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>VIP Elite</h3>
+                        <div style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">$39.99/month</div>
+                        <ul style="text-align: left; margin-bottom: 2rem;">
+                            <li>✓ All Premium Plus features</li>
+                            <li>✓ Personal matchmaking consultation</li>
+                            <li>✓ Profile optimization</li>
+                            <li>✓ Exclusive VIP events</li>
+                            <li>✓ 24/7 concierge support</li>
+                        </ul>
+                        <button class="btn btn-premium" onclick="selectPlan('vip')">Choose VIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Safety Tips</a>
+                <a href="#">Support</a>
+            </div>
+            <p>&copy; 2025 SoulMate. Bringing hearts together with technology.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h3>Welcome Back!</h3>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%;">
+                <span id="loginLoader" class="loading" style="display: none;"></span>
+                <span id="loginText">Login</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h3>Join SoulMate</h3>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signupEmail" placeholder="Your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="signupDob">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="signupGender">
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="non-binary">Non-binary</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="signup()" style="width: 100%;">
+                <span id="signupLoader" class="loading" style="display: none;"></span>
+                <span id="signupText">Create Account</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
